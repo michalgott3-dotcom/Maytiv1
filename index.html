@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בואו נכיר טוב יותר :)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Varela Round', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f4f8 0%, #b8d4e6 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c5f7c;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-size: 3em;
+            font-weight: 700;
+            font-family: 'Amatic SC', cursive;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .card {
+            aspect-ratio: 1;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7fa 100%);
+            border: 3px solid #5a8ba8;
+        }
+
+        .card-front img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #7db9d8 0%, #5a8ba8 100%);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 15px;
+            overflow: auto;
+            text-align: center;
+            font-weight: 400;
+            font-family: 'Varela Round', sans-serif;
+        }
+
+        .card-back p {
+            line-height: 1.4;
+        }
+
+        @media (max-width: 1200px) {
+            .cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .card-back {
+                font-size: 13px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>בואו נכיר טוב יותר :)</h1>
+        <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+
+    <script>
+        const cardsData = [
+            { image: 'https://i.postimg.cc/HLFHyzmh/תמונה_1.jpg', question: 'מי במשפחה שלכם הכי חשוב לכם? למה?' },
+            { image: 'https://i.postimg.cc/LsGR1DSW/תמונה_2.jpg', question: 'איך נראה בשבילכם "היום המושלם"?' },
+            { image: 'https://i.postimg.cc/yN2BZjKr/תמונה_3.jpg', question: 'האם הייתם רוצים להיות מפורסמים? מפורסמים במה? (שירה, ספורט, ציור...)' },
+            { image: 'https://i.postimg.cc/LsGR1DSC/תמונה_4.jpg', question: 'לפני שאתם מתקשרים למישהו, האם יוצא לכם להתאמן על מה שאתם הולכים להגיד? למה?' },
+            { image: 'https://i.postimg.cc/Qt5Dk7Ny/תמונה_5.jpg', question: 'מבין כל האנשים בעולם, את מי הייתם רוצים לארח לארוחת ערב?' },
+            { image: 'https://i.postimg.cc/9MT2t9Xv/תמונה_6.jpg', question: 'על איזה דבר בחיים שלכם אתם הכי שמחים?' },
+            { image: 'https://i.postimg.cc/85WGBvkn/תמונה_7.jpg', question: 'אם יכולתם להישאר בגיל מסוים לזמן מסוים --- איזה גיל הייתם בוחרים ולמה?' },
+            { image: 'https://i.postimg.cc/1t6ScF55/תמונה_8.jpg', question: 'מצאו 3 דברים שיש לכם ולחבר/ה שלכם במשותף.' },
+            { image: 'https://i.postimg.cc/rmWTC4Fc/תמונה_9.jpg', question: 'מתי שרתם שיר שאתם אוהבים בפעם האחרונה? למי שרתם?' },
+            { image: 'https://i.postimg.cc/pT8vYjXM/תמונה_10.jpg', question: 'מה הדבר הכי עצוב או מפחיד שקרה לכם?' },
+            { image: 'https://i.postimg.cc/KzLbrTvx/תמונה_11.jpg', question: 'אם אפשר היה להתעורר עם יכולת חדשה (למשל: לנגן, לצייר, לרוץ מהר) --- מה הייתם בוחרים?' },
+            { image: 'https://i.postimg.cc/MHSSsGvq/תמונה_12.jpg', question: 'יש משהו שחלמתם לעשות מזמן? למה זה עוד לא קרה?' },
+            { image: 'https://i.postimg.cc/PJjj6qPh/תמונה_13.jpg', question: 'מה הדבר הכי שמח שקרה לכם?' },
+            { image: 'https://i.postimg.cc/wMppWB7z/תמונה_14.jpg', question: 'נסו לספר על החיים שלכם ב-2 דקות --- כמו סיפור קצר.' },
+            { image: 'https://i.postimg.cc/GtCCMpHh/תמונה_15.jpg', question: 'מה הכי חשוב לכם בהתנהגות של חבר/ה הכי טובים?' },
+            { image: 'https://i.postimg.cc/brhh6vsr/תמונה_16.jpg', question: 'במה אתם הכי גאים שהצלחתם לעשות?' },
+            { image: 'https://i.postimg.cc/Bb00hvXX/תמונה_17.jpg', question: 'אם הייתם יכולים לגלות באמצעות כדור בדולח כל דבר עליכם או על העתיד, מה הייתם רוצים לדעת?' },
+            { image: 'https://i.postimg.cc/kGmmj5B4/תמונה_18.jpg', question: 'אם יכולתם לשנות משהו אחד במשפחה שלכם, מה זה היה?' },
+            { image: 'https://i.postimg.cc/J0LLThGD/תמונה_19.jpg', question: 'אם הייתה לכם שנה אחת לעשות את הדברים הכי משמחים שיש, מה הייתם רוצים להספיק לעשות בשנה הזאת?' },
+            { image: 'https://i.postimg.cc/D0TTCz8G/תמונה_20.jpg', question: 'מה היא חברות בשבילכם? מה זה להיות חבר/ה טובים לדעתכם?' },
+            { image: 'https://i.postimg.cc/7hkkBLf7/תמונה_21.jpg', question: 'מה או מי גורם לכם להרגיש אהבה?' },
+            { image: 'https://i.postimg.cc/mkssdrtV/תמונה_22.jpg', question: 'תגידו במהירות 5 דברים שאתם חושבים שהם טובים בחבר/ה שיושב אתכם עכשיו.' },
+            { image: 'https://i.postimg.cc/gjWWM0nH/תמונה_23.jpg', question: 'האם אתם חושבים שאתם מאושרים? האם לדעתכם אתם יותר מאושרים מילדים אחרים שאתם מכירים?' },
+            { image: 'https://i.postimg.cc/rsNL7LrS/תמונה_24.jpg', question: 'ספרו איך אתם מרגישים לגבי אמא שלכם? מה אתם אוהבים בה?' },
+            { image: 'https://i.postimg.cc/BbBGRGKc/תמונה_25.jpg', question: 'כל אחד בתורו יגיד 3 דברים שיש לכם במשותף עם בן/בת הזוג במשחק.' },
+            { image: 'https://i.postimg.cc/C5sV9Vqq/תמונה_26.jpg', question: 'השלימו את המשפט: "הלוואי שהיה לי חבר/ה שהייתי יכול/ה לשתף אותו ב..."' },
+            { image: 'https://i.postimg.cc/yxyz2zZy/תמונה_27.jpg', question: 'שתפו עם מה חשוב שידע עליכם מישהו שרוצה להיות חבר טוב שלכם.' },
+            { image: 'https://i.postimg.cc/T1JXBXDZ/תמונה_28.jpg', question: 'ספרו לבן/בת הזוג שלכם מה אתם חושבים שטוב בהם.' },
+            { image: 'https://i.postimg.cc/fyfh1h9g/תמונה_29.jpg', question: 'שתפו בעיה שיש לכם ובקשו את עצת בן/בת הזוג שלכם' },
+            { image: 'https://i.postimg.cc/C5sV9V8p/תמונה_30.jpg', question: 'ספרו לבן/בת הזוג שלכם על משהו שאתם כבר אוהבים בהם.' },
+            { image: 'https://i.postimg.cc/j24rBrfr/תמונה_31.jpg', question: 'מתי בכיתם בפעם האחרונה? ליד מי בכיתם?' },
+            { image: 'https://i.postimg.cc/QCJrvr7G/תמונה_32.jpg', question: 'האם יש נושא שאתם חושבים שלא כדאי להתבדח עליו? איזה?' },
+            { image: 'https://i.postimg.cc/RC79WwDF/תמונה_33.jpg', question: 'אם הייתם יכולים להגיד משהו חשוב למישהו שאתם אוהבים - מה הייתם רוצים לומר לו/לה?' },
+            { image: 'https://i.postimg.cc/NG6YKRzK/תמונה_34.jpg', question: 'אם הייתם צריכים לעזוב את הבית שלכם, על מה לא הייתם מוותרים? מה הייתם חייבים לקחת אתכם?' },
+            { image: 'https://i.postimg.cc/J7Nmsj2y/תמונה_35.jpg', question: 'שתפו ברגע מביך שקרה לכם.' },
+            { image: 'https://i.postimg.cc/NG6YKRz9/תמונה_36.jpg', question: 'למי הייתם הכי מתגעגעים אם הוא או היא היו נוסעים רחוק לזמן ארוך?' }
+        ];
+
+        const cardsGrid = document.getElementById('cardsGrid');
+
+        cardsData.forEach((cardData, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            card.innerHTML = `
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="${cardData.image}" alt="קלף ${index + 1}">
+                    </div>
+                    <div class="card-back">
+                        <p>${cardData.question}</p>
+                    </div>
+                </div>
+            `;
+            
+            card.addEventListener('click', function() {
+                this.classList.toggle('flipped');
+            });
+            
+            cardsGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
